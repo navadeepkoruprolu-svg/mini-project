@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Lenis smooth scroll base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   ReUseIt Design Tokens — Inspired by SELENE's editorial dark tech
+   Display: Michroma — wide, engineered caps.
+   Text:    Manrope — clean, high-readability UI copy.
+   Mono:    IBM Plex Mono — telemetry, prices, campus badges, counts.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-display: "Michroma", "Eurostile", "Arial Black", sans-serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --color-void: #05070c;
+  --color-void-2: #0b0f18;
+  --color-void-3: #111827;
+  --color-regolith: #c9ccd3;
+  --color-dust: #8b909b;
+  --color-electric: #3b82f6;
+  --color-cyan-glow: #38bdf8;
+  --color-violet-glow: #8b5cf6;
+  --color-silver: #e2e8f0;
+
+  --text-hero: clamp(2rem, 6vw, 5.25rem);
+  --text-hero--line-height: 1.06;
+  --text-hero--letter-spacing: 0.14em;
+
+  --text-display: clamp(1.5rem, 3.3vw, 2.85rem);
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: 0.04em;
+
+  --text-lead: clamp(1.0625rem, 1.5vw, 1.35rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.01em;
+
+  --text-body: clamp(0.9375rem, 1.05vw, 1.03125rem);
+  --text-body--line-height: 1.65;
+  --text-body--letter-spacing: -0.005em;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.16em;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-void);
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-void);
+    color: var(--color-regolith);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--color-cyan-glow);
+    color: var(--color-void);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--color-cyan-glow);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .h-screen-s {
+    height: 100svh;
+  }
+
+  .glass-panel {
+    background: linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(11, 15, 24, 0.86) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-card {
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.05) 0%,
+      rgba(11, 15, 24, 0.78) 100%
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  /* HUD corner brackets inspired by SELENE */
+  .brackets {
+    background:
+      linear-gradient(currentColor, currentColor) top left / 14px 1px,
+      linear-gradient(currentColor, currentColor) top left / 1px 14px,
+      linear-gradient(currentColor, currentColor) top right / 14px 1px,
+      linear-gradient(currentColor, currentColor) top right / 1px 14px,
+      linear-gradient(currentColor, currentColor) bottom left / 14px 1px,
+      linear-gradient(currentColor, currentColor) bottom left / 1px 14px,
+      linear-gradient(currentColor, currentColor) bottom right / 14px 1px,
+      linear-gradient(currentColor, currentColor) bottom right / 1px 14px;
+    background-repeat: no-repeat;
+  }
+
+  .text-gradient-electric {
+    background: linear-gradient(120deg, #ffffff 10%, #38bdf8 55%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity 0.85s cubic-bezier(0.2, 0.7, 0.1, 1),
+      transform 0.85s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      transform: none;
+      opacity: 1;
+      transition: none;
+    }
+  }
+}
