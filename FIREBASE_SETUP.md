@@ -11,12 +11,14 @@ Follow these steps to connect your ReUseIt frontend to **Firebase Authentication
 2. Copy the `firebaseConfig` object values (`apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`).
 3. Create a `.env` file in the root of this repository (copy `.env.example`) and paste those values:
    ```env
-   VITE_FIREBASE_API_KEY=your-api-key
-   VITE_FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
-   VITE_FIREBASE_PROJECT_ID=your-project-id
-   VITE_FIREBASE_STORAGE_BUCKET=your-project.firebasestorage.app
-   VITE_FIREBASE_MESSAGING_SENDER_ID=1234567890
-   VITE_FIREBASE_APP_ID=1:1234567890:web:abcdef
+   VITE_FIREBASE_API_KEY="AIzaSyD2kgJ_mX69zIAzZgWE7wyk6MyoKkhruc4"
+   VITE_FIREBASE_AUTH_DOMAIN="re-useit.firebaseapp.com"
+   VITE_FIREBASE_PROJECT_ID="re-useit"
+   VITE_FIREBASE_STORAGE_BUCKET="re-useit.firebasestorage.app"
+   VITE_FIREBASE_MESSAGING_SENDER_ID="3056808641"
+   VITE_FIREBASE_APP_ID="1:3056808641:web:fa89815d4fb567f1819a40"
+   VITE_CLOUDINARY_CLOUD_NAME=jjhme50b
+   VITE_CLOUDINARY_UPLOAD_PRESET=reuseit_upload
    ```
 4. Restart the dev server (`npm run dev`).
 
