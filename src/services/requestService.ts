@@ -127,18 +127,23 @@ export async function updateRequestStatus(
       throw new Error('Only pending requests can change status.');
     }
 
+    // Firestore rule: do all reads BEFORE any writes
+    let itemRef = null;
+    let itemSnap = null;
+    if (nextStatus === 'accepted') {
+      itemRef = doc(fbDb, 'items', reqData.item_id);
+      itemSnap = await tx.get(itemRef);
+    }
+
+    // Writes
     const now = new Date().toISOString();
     tx.update(reqRef, {status: nextStatus, updated_at: now});
 
-    if (nextStatus === 'accepted') {
-      const itemRef = doc(fbDb, 'items', reqData.item_id);
-      const itemSnap = await tx.get(itemRef);
-      if (itemSnap.exists()) {
-        const listingType = itemSnap.data().listing_type;
-        tx.update(itemRef, {
-          availability: listingType === 'Borrow' ? 'Lent Out' : 'Reserved',
-        });
-      }
+    if (itemRef && itemSnap?.exists()) {
+      const listingType = itemSnap.data().listing_type;
+      tx.update(itemRef, {
+        availability: listingType === 'Borrow' ? 'Lent Out' : 'Reserved',
+      });
     }
   });
 }
